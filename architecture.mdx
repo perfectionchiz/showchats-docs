@@ -1,0 +1,56 @@
+---
+title: Architecture
+description: System architecture and technical design of the ShowChats mobile application
+---
+
+# Architecture
+
+ShowChats is built using a modular, feature-driven architecture designed for scalability, maintainability, and realtime performance.
+
+The system is structured around clear domain boundaries, separating concerns between UI, business logic, state management, and external services.
+
+---
+
+## High-Level Overview
+
+The application is composed of the following core layers:
+
+- Presentation Layer (UI)
+- Feature Layer (Domain Modules)
+- State Management Layer
+- Service Layer (API & External Integrations)
+- Realtime Layer
+
+Each layer is isolated to ensure predictable data flow and easier scalability.
+
+---
+
+## Tech Stack
+
+- React Native (Expo)
+- TypeScript
+- Expo Router (Navigation)
+- NativeWind (TailwindCSS for styling)
+- Zustand (Client State Management)
+- React Query (Server State Management)
+- Supabase (Auth, Database, Realtime)
+
+---
+
+## Project Structure
+
+The codebase follows a feature-based architecture rather than a purely technical split.
+
+```txt id="arch-structure"
+src/
+├── app/              # Expo Router (navigation & screens)
+├── components/       # Shared UI components
+├── features/         # Domain-based modules
+├── hooks/            # Reusable hooks
+├── services/         # API + external integrations
+├── store/            # Zustand global state
+├── models/           # TypeScript data models
+├── assets/           # Images, icons, gifs, stickers
+├── utils/            # Helper functions
+├── constants/        # App constants
+└── lib/  

@@ -1,0 +1,157 @@
+---
+title: Subscription
+description: In-app purchase system for iOS and Android premium access
+---
+
+# Subscription System
+
+The Subscription system manages premium access using native in-app purchases (IAP) on iOS and Google Play Billing on Android.
+
+It handles billing, entitlement validation, and access control for premium features.
+
+---
+
+## Platforms Supported
+
+- iOS (Apple In-App Purchase)
+- Android (Google Play Billing)
+
+---
+
+## Subscription Plans
+
+ShowChats supports two billing intervals:
+
+### Monthly Plan
+
+- Billed every month
+- Auto-renews unless cancelled
+- Best for flexible usage
+
+### Annual Plan
+
+- Billed once per year
+- Discounted compared to monthly plan
+- Best value for long-term users
+
+---
+
+## Premium Features Included
+
+Both plans unlock the same benefits:
+
+- Private room creation
+- Custom GIF usage
+- Sticker packs
+- Avatar badges
+- Enhanced profile visibility
+
+---
+
+## Purchase Flow
+
+### iOS (App Store IAP)
+
+1. User selects a subscription plan (monthly or annual)
+2. Apple purchase sheet is displayed
+3. Payment is processed via App Store
+4. Apple returns purchase receipt
+5. Receipt is validated server-side
+6. Subscription entitlement is activated
+
+---
+
+### Android (Google Play Billing)
+
+1. User selects a subscription plan (monthly or annual)
+2. Google Play Billing flow is initiated
+3. Payment is processed via Google Play
+4. Purchase token is returned
+5. Token is validated server-side
+6. Subscription entitlement is activated
+
+---
+
+## Receipt Validation
+
+All purchases must be validated on the backend.
+
+Validation ensures:
+
+- Purchase authenticity
+- Correct plan (monthly vs annual)
+- Prevention of fake entitlements
+- Secure premium activation
+
+---
+
+## Subscription State
+
+Each user has a subscription status:
+
+- `free` → No active subscription
+- `active_monthly` → Active monthly plan
+- `active_annual` → Active annual plan
+- `expired` → Subscription ended
+- `pending` → Awaiting validation
+
+---
+
+## Billing Behavior
+
+### Monthly Plan
+- Renews automatically every 30 days
+- Can be cancelled at any time
+- Access remains until billing period ends
+
+### Annual Plan
+- Renews every 12 months
+- Lower effective cost
+- Best for committed users
+
+---
+
+## Access Control
+
+Subscription state determines feature access:
+
+### Free Users
+- Join public rooms
+- View content
+- Limited interactions
+
+### Premium Users (Monthly / Annual)
+- Create private rooms
+- Use stickers & GIFs
+- Access enhanced features
+
+---
+
+## Restore Purchases
+
+Users can restore subscriptions on new devices:
+
+- iOS: Apple restore purchases API
+- Android: Google Play restore flow
+
+Restoration syncs entitlement with backend source of truth.
+
+---
+
+## Security Considerations
+
+- Backend is the single source of truth for subscription state
+- Client purchase state is never trusted alone
+- Receipts and tokens are always validated server-side
+- Subscription status is derived from verified billing records
+
+---
+
+## System Integration
+
+Subscription system integrates with:
+
+- Authentication (user identity)
+- Profile (premium badge + status)
+- Gamification (premium rewards in future)
+- Feature gating system

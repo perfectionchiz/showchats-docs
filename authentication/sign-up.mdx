@@ -1,0 +1,104 @@
+---
+title: Sign Up
+description: Account creation flow using email/password or OAuth providers
+---
+
+# Sign Up
+
+The Sign Up flow allows new users to create a ShowChats account using email/password or supported OAuth providers.
+
+---
+
+## Supported Methods
+
+- Email & Password
+- Google Sign-Up
+- Apple Sign-Up
+
+---
+
+## Email & Password Sign-Up Flow
+
+1. User submits registration details
+2. Supabase creates a new user account
+3. An email verification link is sent to the user
+4. User must verify their email before signing in
+5. After verification, user can proceed to Sign In
+
+### Email Verification Requirement
+
+For email/password accounts:
+
+- Account remains inactive until email is verified
+- Verification is completed via a secure link sent to the user’s email
+- Only verified users can successfully authenticate
+
+---
+
+## OAuth Sign-Up Flow
+
+For OAuth providers (Google / Apple):
+
+1. User authenticates via provider
+2. Provider confirms identity and email ownership
+3. Supabase creates or links the user account
+4. Email is automatically considered verified
+5. Session is immediately created
+
+---
+
+## Session Creation
+
+After successful authentication (either via email verification + sign-in OR OAuth), Supabase returns a session object.
+
+This session is immediately used to authenticate the user in the application.
+
+---
+
+## Session Structure
+
+The session includes:
+
+- **Access Token**
+- **Refresh Token**
+- **Expiration Timestamp**
+
+---
+
+## Access Token
+
+The access token is a short-lived credential used to authenticate requests to protected resources.
+
+- Used for API and realtime requests
+- Attached automatically to authenticated calls
+- Expires after a short duration
+
+---
+
+## Refresh Token
+
+The refresh token is a long-lived credential used to maintain session continuity.
+
+- Used to generate new access tokens
+- Stored securely on the device
+- Never exposed in requests or UI
+
+---
+
+## Session Lifecycle
+
+1. User signs up
+2. If email/password → verification is required before sign-in
+3. If OAuth → session is created immediately
+4. Access token is used for authenticated requests
+5. Refresh token renews session when access token expires
+6. User remains logged in without interruption
+
+---
+
+## Security Notes
+
+- Email verification ensures account ownership
+- OAuth providers handle identity verification
+- Tokens are securely stored on device
+- Sessions are automatically refreshed when needed

@@ -1,0 +1,116 @@
+---
+title: Realtime Engagement System
+description: First-time messages, join events, and reaction surges in live rooms
+---
+
+# Realtime Engagement System
+
+The Engagement System powers dynamic interactions inside live rooms, including message highlights, join events, and reaction surges.
+
+It enhances social energy and visibility inside active conversations.
+
+---
+
+## Overview
+
+The system tracks and processes:
+
+- First-time user messages
+- User join events
+- Reaction surges (likes, emojis, interactions)
+- Real-time engagement spikes inside rooms
+
+---
+
+## First-Time Messages
+
+When a user sends a message in a room for the first time:
+
+### Behavior
+
+- Message is highlighted visually
+- A subtle “first message” indicator is attached
+- Optional system badge may be shown in chat feed
+
+### Purpose
+
+- Encourages participation
+- Helps new users integrate into conversations
+- Adds social visibility for onboarding engagement
+
+---
+
+## Join Events (Room Entry Surges)
+
+When users join a live room:
+
+### Behavior
+
+- Join event is broadcast in realtime
+- Room activity counter updates instantly
+- Presence state is updated for all users
+
+### Surge Detection
+
+If multiple users join within a short time window:
+
+- A “join surge” state is triggered
+- Room may be temporarily highlighted as trending
+- Activity feed is boosted
+
+---
+
+## Reaction System
+
+Users can react to messages using emojis or quick reactions.
+
+### Behavior
+
+- Reactions update in real time
+- Multiple users can react simultaneously
+- Reaction counts are aggregated instantly
+
+### Surge Logic
+
+A reaction surge occurs when:
+
+- High volume of reactions happens in a short time
+- Specific messages gain rapid engagement
+
+### Effects
+
+- Message highlight animation
+- Increased visibility in feed
+- Potential “trending message” state inside room
+
+---
+
+## Realtime Processing
+
+All engagement events are processed through the realtime layer:
+
+- WebSocket / Supabase Realtime channels
+- Event-based updates
+- Immediate UI synchronization
+
+---
+
+## System Purpose
+
+This system is designed to:
+
+- Increase room activity visibility
+- Encourage user participation
+- Create dynamic social energy
+- Surface trending interactions in real time
+
+---
+
+## Integration
+
+The engagement system integrates with:
+
+- Live Rooms
+- Notifications
+- Gamification (XP rewards)
+- Profile activity tracking

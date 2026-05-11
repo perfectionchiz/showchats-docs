@@ -1,0 +1,88 @@
+---
+title: Sign In
+description: User authentication and session management using Supabase authentication
+---
+
+# Sign In
+
+The Sign In flow allows existing users to securely access their ShowChats account using supported authentication methods.
+
+---
+
+## Supported Methods
+
+- Email & Password
+- Google Sign-In
+- Apple Sign-In
+
+---
+
+## Authentication Flow
+
+1. User submits credentials or selects an OAuth provider
+2. Request is sent to Supabase authentication service
+3. Credentials are validated
+4. A session is created upon successful authentication
+5. User is redirected into the application
+
+---
+
+## Session Management
+
+After successful authentication, Supabase returns a **session object** that contains the authentication state of the user.
+
+### Session Structure
+
+The session includes:
+
+- **Access Token**
+- **Refresh Token**
+- **Expiration Timestamp**
+
+---
+
+### Access Token
+
+The access token is a short-lived token used to authenticate API requests and secure access to protected resources.
+
+- Used for all authenticated requests
+- Typically has a short expiry time
+- Automatically attached to API calls
+
+---
+
+### Refresh Token
+
+The refresh token is a long-lived credential used to generate new access tokens when the current one expires.
+
+- Stored securely on the device
+- Used only to renew sessions
+- Never exposed in API requests
+
+---
+
+## Token Lifecycle
+
+1. User logs in → session is issued
+2. Access token is used for API requests
+3. When access token expires:
+   - Refresh token is used to request a new access token
+4. Session is updated automatically without user interruption
+
+---
+
+## Session Persistence
+
+Sessions are persisted securely across app launches.
+
+- User remains logged in after app restart
+- Session state is restored on app initialization
+- Invalid or expired sessions are automatically cleared
+
+---
+
+## Security Considerations
+
+- Access tokens are short-lived to reduce risk exposure
+- Refresh tokens are securely stored and rotated by Supabase
+- Authentication state is validated on protected routes

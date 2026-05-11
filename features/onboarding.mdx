@@ -1,0 +1,105 @@
+---
+title: Onboarding
+description: Post-auth user setup and personalization flow for new users
+---
+
+# Onboarding
+
+The onboarding flow runs immediately after successful authentication and ensures that each user’s experience is personalized before accessing the full application.
+
+It acts as a **product gate layer**, not an authentication step.
+
+---
+
+## When Onboarding is Triggered
+
+Onboarding is required when:
+
+- A user has successfully authenticated
+- The user has not completed onboarding before
+- The onboarding flag in the user profile is `false`
+
+If onboarding is already completed, the user is redirected directly to the Home screen.
+
+---
+
+## Onboarding Flow
+
+The onboarding process is composed of the following steps:
+
+### 1. Basic Information
+
+- Date of Birth selection
+
+This is used for:
+- Age-based content filtering
+- Platform compliance rules (where required)
+
+---
+
+### 2. Content Preferences
+
+Users select their interests, including:
+
+- Favorite genres
+- Entertainment categories
+- Viewing preferences
+
+This data is used to personalize:
+- Live room recommendations
+- Show Chats suggestions
+- Trending content feed
+
+---
+
+### 3. Interest Personalization
+
+Users refine their experience by selecting specific interests that influence:
+
+- Room discovery
+- Content ranking
+- Social recommendations
+
+---
+
+## Completion Flow
+
+Once all steps are completed:
+
+1. Onboarding data is saved to the user profile
+2. `onboarding_completed = true`
+3. User profile is refreshed
+4. User is redirected to the Home screen
+
+---
+
+## System Behavior After Onboarding
+
+After onboarding completion, the following systems are initialized:
+
+- Live room subscriptions
+- Realtime messaging listeners
+- Notification setup
+- Gamification tracking (XP, level, rewards)
+- Referral tracking state
+
+---
+
+## Why Onboarding Exists
+
+Onboarding ensures that:
+
+- Users receive relevant content immediately
+- Engagement is optimized from first session
+- Live room recommendations are personalized
+- Social interactions are context-aware
+
+---
+
+## Key Principle
+
+Onboarding is not part of authentication.
+
+It is part of the **user experience initialization layer** that sits between:
+
+> Authentication → Product Access

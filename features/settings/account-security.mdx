@@ -1,0 +1,40 @@
+---
+title: Account & Security
+description: Manage authentication sessions and device access control
+---
+
+# Account & Security
+
+This section manages user authentication sessions and device-level access control.
+
+---
+
+## Logout
+
+Users can securely sign out of their current device.
+
+### Behavior
+
+- Clears local session (access + refresh tokens)
+- Removes authentication state
+- Redirects user to Sign In screen
+
+---
+
+## Logout from All Devices
+
+This option signs the user out of all active sessions across devices.
+
+### Behavior
+
+- Invalidates all refresh tokens
+- Forces re-authentication on all devices
+- Immediately revokes access to protected resources
+
+---
+
+## Security Notes
+
+- Session invalidation is handled server-side
+- All tokens are revoked on global logout
+- Requires re-authentication to regain access

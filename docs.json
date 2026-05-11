@@ -1,0 +1,99 @@
+{
+  "theme": "mint",
+  "name": "ShowChats",
+  "colors": {
+    "primary": "#16A34A",
+    "light": "#07C983",
+    "dark": "#15803D"
+  },
+  "favicon": "/logo/logo.png",
+ "navigation": {
+  "tabs": [
+    {
+      "tab": "Getting Started",
+      "groups": [
+        {
+          "group": "Overview",
+          "pages": ["index", "installation", "architecture"]
+        }
+      ]
+    },
+
+    {
+      "tab": "Auth",
+      "groups": [
+        {
+          "group": "Auth Flows",
+          "pages": [
+            "authentication/sign-in",
+            "authentication/sign-up",
+            "authentication/forgot-password",
+            "authentication/reset-password",
+            "authentication/change-password"
+          ]
+        }
+      ]
+    },
+
+    {
+      "tab": "Product",
+      "groups": [
+        {
+          "group": "Core Features",
+          "pages": [
+            "features/onboarding",
+            "features/live-rooms",
+            "features/show-chats",
+            "features/guide",
+            "features/profile",
+            "features/notifications"
+          ]
+        },
+        {
+          "group": "Engagement",
+          "pages": [
+            "features/gamification",
+            "features/premium",
+            "features/subscription",
+            "features/engagements"
+          ]
+        },
+        {
+          "group": "Settings",
+          "pages": [
+            "features/settings/account-security",
+            "features/settings/social",
+            "features/settings/privacy",
+            "features/settings/support",
+            "features/settings/legal"
+          ]
+        }
+      ]
+    }
+  ]
+},
+  "logo": {
+    "light": "/logo/logo.png",
+    "dark": "/logo/logo.png"
+  },
+ "navbar": {
+  "links": [
+    {
+      "label": "showchats.com",
+      "href": "https://www.showchats.com"
+    }
+  ]
+},
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
+  }
+}
