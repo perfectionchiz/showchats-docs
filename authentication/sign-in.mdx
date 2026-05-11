@@ -5,84 +5,92 @@ description: User authentication and session management using Supabase authentic
 
 # Sign In
 
-The Sign In flow allows existing users to securely access their ShowChats account using supported authentication methods.
+The Sign In flow enables secure access to ShowChats. This guide covers the authentication methods, the token lifecycle, and how sessions are maintained within the application.
 
 ---
 
-## Supported Methods
+## 🛠 Authentication Overview
 
-- Email & Password
-- Google Sign-In
-- Apple Sign-In
+{/* This container uses flex-wrap to stack the image on mobile */}
+<div style={{ 
+  display: 'flex', 
+  flexWrap: 'wrap', 
+  gap: '32px', 
+  alignItems: 'flex-start',
+  marginBottom: '40px'
+}}>
 
----
+  <div style={{ flex: '1 1 300px', minWidth: '300px' }}>
+    ### Supported Methods
+    - **Email & Password**: Traditional credential-based login.
+    - **Google Sign-In**: One-tap OAuth integration.
+    - **Apple Sign-In**: Secure authentication for iOS users.
 
-## Authentication Flow
+    ### The Flow
+    1. **Submit**: User enters credentials or selects a provider.
+    2. **Validate**: Request is processed by Supabase Auth.
+    3. **Establish**: A session is created upon validation.
+    4. **Redirect**: User is routed to onboarding screen.
+  </div>
 
-1. User submits credentials or selects an OAuth provider
-2. Request is sent to Supabase authentication service
-3. Credentials are validated
-4. A session is created upon successful authentication
-5. User is redirected into the application
+  <div style={{ flex: '0 1 250px', margin: '0 auto' }}>
+    <img 
+      src="/images/login.jpeg" 
+      alt="Login Screen"
+      style={{ 
+        borderRadius: '16px', 
+        border: '1px solid #e1e4e8', 
+        width: '100%',
+        maxWidth: '250px',
+        boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
+      }}
+    />
+  </div>
 
----
-
-## Session Management
-
-After successful authentication, Supabase returns a **session object** that contains the authentication state of the user.
-
-### Session Structure
-
-The session includes:
-
-- **Access Token**
-- **Refresh Token**
-- **Expiration Timestamp**
-
----
-
-### Access Token
-
-The access token is a short-lived token used to authenticate API requests and secure access to protected resources.
-
-- Used for all authenticated requests
-- Typically has a short expiry time
-- Automatically attached to API calls
-
----
-
-### Refresh Token
-
-The refresh token is a long-lived credential used to generate new access tokens when the current one expires.
-
-- Stored securely on the device
-- Used only to renew sessions
-- Never exposed in API requests
+</div>
 
 ---
 
-## Token Lifecycle
+## 🔐 Session & Token Management
 
-1. User logs in → session is issued
-2. Access token is used for API requests
-3. When access token expires:
-   - Refresh token is used to request a new access token
-4. Session is updated automatically without user interruption
 
----
 
-## Session Persistence
+Upon successful login, Supabase issues a **Session Object**. This object is the source of truth for the user's current authentication state.
 
-Sessions are persisted securely across app launches.
+### Token Specification
 
-- User remains logged in after app restart
-- Session state is restored on app initialization
-- Invalid or expired sessions are automatically cleared
+<div>
+| Component | Type | Purpose | Security Level |
+| :--- | :--- | :--- | :--- |
+| **Access Token** | JWT | Authenticates API requests | Short-lived / High Risk |
+| **Refresh Token** | UUID | Renews the Access Token | Long-lived / Securely Stored |
+| **Expires At** | Timestamp | Defines session TTL | Metadata |
+</div>
 
 ---
 
-## Security Considerations
+## 🔄 The Token Lifecycle
 
-- Access tokens are short-lived to reduce risk exposure
-- Refresh tokens are securely stored and rotated by Supabase
-- Authentication state is validated on protected routes
+
+
+The application automatically manages the transition between tokens to ensure a seamless user experience.
+
+> **Automatic Renewal:** When an Access Token expires, the system uses the Refresh Token to fetch a new one in the background. The user is never interrupted.
+
+1. **Issuance**: Session is generated on login.
+2. **Utilization**: Access token is attached to headers for all API calls.
+3. **Expiration**: The system detects a `401 Unauthorized` or approaching expiry.
+4. **Renewal**: The Refresh Token is exchanged for a fresh set of credentials.
+
+---
+
+## 🛡️ Security & Persistence
+
+### Persistence Strategy
+- **Persistence**: Sessions are stored in secure device storage (e.g., Keychain/SharedPreferences).
+- **Initialization**: On app launch, the auth state is restored immediately.
+- **Cleanup**: Invalid or manually terminated sessions are wiped from local storage.
+
+### Best Practices
+- **Short-Lived Access**: Tokens expire quickly to minimize the window for potential exploitation.
+- **Rotation**: Refresh tokens are rotated by Supabase on every use to prevent replay attacks.

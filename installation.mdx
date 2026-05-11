@@ -3,38 +3,37 @@ title: Installation
 description: Local setup and environment configuration for the ShowChats mobile application
 ---
 
-# Installation
+# 🚀 Installation
 
-This guide provides the steps required to set up and run the ShowChats mobile application locally using Expo.
-
----
-
-## Prerequisites
-
-Ensure the following tools are installed on your development machine:
-
-- Node.js (LTS version recommended)
-- npm or Yarn
-- Git
-- Expo CLI (optional, but recommended)
-- Android Studio (for Android emulator) or Xcode (for iOS simulator)
-- Expo Go (for physical device testing)
+Setup your local development environment for **ShowChats**. This guide covers repository initialization, dependency management, and Supabase integration.
 
 ---
 
-## Repository Setup
+## 🛠 Prerequisites
 
-Clone the project repository and navigate into the project directory:
+Before you begin, ensure your machine has the following global dependencies installed.
+
+| Tool | Recommended Version | Purpose |
+| :--- | :--- | :--- |
+| **Node.js** | v18.x+ (LTS) | JavaScript Runtime |
+| **Package Manager** | npm v9+ or Yarn | Dependency Management |
+| **Git** | Latest | Version Control |
+| **Expo Go** | Latest | Physical device testing |
+
+### Platform-Specific Setup
+Depending on your target OS, you will need:
+*   **iOS:** [Xcode](https://developer.apple.com/xcode/) (macOS only)
+*   **Android:** [Android Studio](https://developer.android.com/studio) + SDK Platform
+
+---
+
+## 📦 Getting Started
+
+Follow these steps to get the application running on your local machine.
+
+### 1. Clone the Repository
+Pull the latest source code from the remote repository.
 
 ```bash
 git clone <your-repository-url>
 cd showchats
-
-## Environment Configuration
-
-Create a `.env` file in the project root directory and define the required environment variables:
-
-```bash
-EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
-EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-EXPO_PUBLIC_SUPABASE_FUNCTIONS_URL=your_supabase_url

@@ -3,103 +3,106 @@ title: Onboarding
 description: Post-auth user setup and personalization flow for new users
 ---
 
-# Onboarding
+# 🚀 Onboarding
 
-The onboarding flow runs immediately after successful authentication and ensures that each user’s experience is personalized before accessing the full application.
-
-It acts as a **product gate layer**, not an authentication step.
+The onboarding flow is a mandatory **product gate** that sits between signing in and using the app. It ensures every user enters a personalized ecosystem based on their specific interests.
 
 ---
 
-## When Onboarding is Triggered
+## 🗺️ The Onboarding Flow
 
-Onboarding is required when:
+<Steps>
+  <Step title="Identity & Compliance">
+    <div className="flex flex-wrap gap-10 items-center">
+      <div className="flex-1 min-w-[300px]">
+        We establish the user's foundational profile to ensure a safe and legal environment.
+        
+        * **Age Check**: Verified via Date of Birth to meet global compliance.
+        * **Safety First**: Automatically filters out mature content for younger audiences.
+        * **Regional Logic**: Adapts app behavior based on local regulations.
+      </div>
+      <div className="flex-none w-[220px] mx-auto">
+        <img 
+          className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg"
+          src="/images/dob.jpeg" 
+          alt="Identity Setup"
+        />
+      </div>
+    </div>
+  </Step>
 
-- A user has successfully authenticated
-- The user has not completed onboarding before
-- The onboarding flag in the user profile is `false`
+  <Step title="Content Preferences">
+    <div className="flex flex-wrap-reverse gap-10 items-center">
+      <div className="flex-none w-[220px] mx-auto">
+        <img 
+          className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg"
+          src="/images/interest.jpeg" 
+          alt="Content Preferences"
+        />
+      </div>
+      <div className="flex-1 min-w-[300px]">
+        Users define their "Entertainment DNA" to seed our recommendation engine.
+        
+        * **Genre Selection**: Choose core interests (e.g., Sci-Fi, Sports, Reality TV).
+        * **Smart Feed**: Seeds the **Show Chats** algorithm for immediate relevancy.
+        * **Instant Discovery**: Populates the Home screen so it's never empty.
+      </div>
+    </div>
+  </Step>
 
-If onboarding is already completed, the user is redirected directly to the Home screen.
-
----
-
-## Onboarding Flow
-
-The onboarding process is composed of the following steps:
-
-### 1. Basic Information
-
-- Date of Birth selection
-
-This is used for:
-- Age-based content filtering
-- Platform compliance rules (where required)
-
----
-
-### 2. Content Preferences
-
-Users select their interests, including:
-
-- Favorite genres
-- Entertainment categories
-- Viewing preferences
-
-This data is used to personalize:
-- Live room recommendations
-- Show Chats suggestions
-- Trending content feed
-
----
-
-### 3. Interest Personalization
-
-Users refine their experience by selecting specific interests that influence:
-
-- Room discovery
-- Content ranking
-- Social recommendations
-
----
-
-## Completion Flow
-
-Once all steps are completed:
-
-1. Onboarding data is saved to the user profile
-2. `onboarding_completed = true`
-3. User profile is refreshed
-4. User is redirected to the Home screen
-
----
-
-## System Behavior After Onboarding
-
-After onboarding completion, the following systems are initialized:
-
-- Live room subscriptions
-- Realtime messaging listeners
-- Notification setup
-- Gamification tracking (XP, level, rewards)
-- Referral tracking state
+  <Step title="Social Customization">
+    <div className="flex flex-wrap gap-10 items-center">
+      <div className="flex-1 min-w-[300px]">
+        Final tuning to help users find their community.
+        
+        * **Room Discovery**: Automatically suggests niche interest groups.
+        * **Peer Matching**: Connects users with others who share similar profiles.
+        * **Feed Ranking**: Heavy prioritization of topics the user specifically selected.
+      </div>
+      <div className="flex-none w-[220px] mx-auto">
+        <img 
+          className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg"
+          src="/images/shows.jpeg" 
+          alt="Interest Refinement"
+        />
+      </div>
+    </div>
+  </Step>
+</Steps>
 
 ---
 
-## Why Onboarding Exists
+## 🏁 Finalizing the Profile
 
-Onboarding ensures that:
+Once the user finishes the wizard, the system performs a high-speed sync to transition the account from "New" to "Active."
 
-- Users receive relevant content immediately
-- Engagement is optimized from first session
-- Live room recommendations are personalized
-- Social interactions are context-aware
+## 🏁 Completion Flow
+
+Once the user hits "Complete," the system executes these four atomic steps to activate the account:
+
+<div className="flex items-center gap-2 mb-4">
+  <Icon icon="arrows-rotate" className="text-primary" />
+  <span className="font-bold text-lg">Database & Navigation Sync</span>
+</div>
+
+| Step | Action | Description |
+| :--- | :--- | :--- |
+| **01** | **Save** | Push all selected interests to the Supabase `profiles` table. |
+| **02** | **Unlock** | Flip `onboarding_completed` to `true` to remove the gate. |
+| **03** | **Sync** | Refresh server state using TanStack Query. |
+| **04** | **Launch** | Redirect the user to the Home screen. |
 
 ---
 
-## Key Principle
+## ⚙️ Behind the Scenes
+As soon as onboarding ends, the app switches from **Static** to **Realtime** mode:
 
-Onboarding is not part of authentication.
+* **Live Connect**: Instantly joins messaging channels for chosen interests.
+* **Daily Streaks**: Begins tracking engagement for gamification rewards.
+* **Smart Alerts**: Sets up push notifications based on selected content categories.
 
-It is part of the **user experience initialization layer** that sits between:
+---
 
-> Authentication → Product Access
+<Note>
+  **Pro Tip**: Onboarding is about **Intent**, not just Identity. Users who complete these steps are 3x more likely to become active members of the community.
+</Note>

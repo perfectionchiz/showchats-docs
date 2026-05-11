@@ -3,36 +3,67 @@ title: Premium
 description: Enhanced features and exclusive user capabilities
 ---
 
-# Premium Features
+# 💎 Premium Features
 
-Premium unlocks enhanced functionality and exclusive interaction tools within ShowChats.
-
----
-
-## Private Rooms
-
-Premium users can:
-
-- Create private live rooms
-- Control room access
-- Invite selected users
-- Manage participation
+The Premium tier provides users with advanced social tools and personalization capabilities. It is designed to empower power-users with more control over their environment and a more expressive identity within the community.
 
 ---
 
-## Enhanced Expression Tools
+## 🗺️ Exclusive Capabilities
 
-- Custom GIF usage
-- Sticker packs
-- Avatar badges
-- Identity customization
+### Private Room Management
+Premium users transition from participants to curators, with the ability to host restricted conversations.
+
+*   **Host Control**: Full authority over who enters and participates in a private session.
+*   **Direct Invitations**: Seamlessly pull selected users into curated discussion spaces.
+*   **Identity Flair**: Exclusive visual markers that signify premium status across the platform.
+
+<div className="flex flex-col md:flex-row gap-8 my-12 items-end justify-center">
+  <div className="w-full md:w-1/3">
+    <img src="/images/create-room.jpeg" alt="Room Creation" className="rounded-lg shadow-2xl border dark:border-gray-800" />
+    <p className="text-center font-bold mt-4">Room Creation</p>
+  </div>
+  <div className="w-full md:w-1/3">
+    <img src="/images/stickers.jpeg" alt="Premium Stickers" className="rounded-lg shadow-2xl border dark:border-gray-800" />
+    <p className="text-center font-bold mt-4">Premium Stickers</p>
+  </div>
+  <div className="w-full md:w-1/3">
+    <img src="/images/access-room.jpeg" alt="Private Spaces" className="rounded-lg shadow-2xl border dark:border-gray-800" />
+    <p className="text-center font-bold mt-4">Private Spaces</p>
+  </div>
+</div>
 
 ---
 
-## Social Advantages
+## 🚦 Feature Tiers
 
-Premium users gain:
+The system unlocks specific tools aimed at both social visibility and room moderation.
 
-- Higher visibility in rooms
-- Enhanced engagement tools
-- Exclusive interaction features (future expansion)
+| Category | Feature | Impact |
+| :--- | :--- | :--- |
+| **Privacy** | Private Live Rooms | Enables gated, invite-only conversations. |
+| **Expression** | Custom GIFs & Stickers | Provides advanced visual interaction tools. |
+| **Identity** | Avatar Badges | Increases social visibility and profile status. |
+| **Interaction** | Enhanced Engagement | Priority access to upcoming social tools. |
+
+---
+
+## ⚙️ Core Enhancements
+
+*   **Custom Expression**: Access to expanded sticker packs and GIF integration within the messaging engine.
+*   **Access Control**: A dedicated management layer for private rooms, including invite-links and participant moderation.
+*   **Visual Distinction**: Identity customization tools that highlight the user’s contributions in public show chats.
+
+---
+
+## 🧠 Core Philosophy
+
+Premium features are built to reward **Community Leadership**. By providing tools for private moderation and enhanced expression, the platform enables dedicated users to create more structured and personalized social experiences.
+
+> **Private Spaces** → **Enhanced Expression** → **Social Visibility**
+
+---
+
+<Note>
+  **Technical Note**: Access to premium features is validated via the `is_premium` flag in the Supabase `profiles` table. UI components should conditionally render these tools based on the current user's profile state.
+</Note>

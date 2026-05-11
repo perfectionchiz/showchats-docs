@@ -5,191 +5,100 @@ description: Overview of the ShowChats mobile application
 
 # Introduction
 
-ShowChats is a realtime social entertainment platform built with React Native and Expo.
-
-It enables users to discover, join, and participate in live conversations around movies, TV shows, trending entertainment, and interactive community discussions.
+ShowChats is a **realtime social entertainment platform** built with React Native and Expo. It enables users to discover and participate in live conversations centered around movies, TV shows, and trending entertainment.
 
 The platform blends live chat, social discovery, gamification, and premium experiences into a single realtime ecosystem.
 
 ---
 
-## Core Features
+## 🚀 Core Pillars
 
-### Authentication
-
-ShowChats supports multiple authentication methods:
-
-- Email & Password
-- Google Sign In
-- Apple Sign In
-
-It also includes:
-
-- Sign Up / Sign In
-- Forgot Password
-- Reset Password
-- Email Verification
-- Session Persistence
-
----
-
-### Onboarding
-
-New users complete a personalization flow before accessing the full app experience.
-
-Onboarding includes:
-
-- Date of Birth selection
-- Favorite genres
-- Personal interests
-
-These preferences power content recommendations and live room discovery.
+<CardGroup cols={2}>
+  <Card title="Live Interaction" icon="messages">
+    Realtime rooms for trending entertainment and dedicated Show Chats for movies/TV.
+  </Card>
+  <Card title="Guide System" icon="calendar-days">
+    Discover what's Live Now, Upcoming, or Next with our timeline-based discovery.
+  </Card>
+  <Card title="Gamification" icon="bolt">
+    Earn XP, level up, and unlock rewards through consistent community participation.
+  </Card>
+  <Card title="Premium Expression" icon="gem">
+    Private rooms, custom GIFs, stickers, and exclusive identity markers.
+  </Card>
+</CardGroup>
 
 ---
 
-### Live Conversations
+## 🛠 Feature Deep Dive
 
-Users can join realtime live rooms directly from the Home screen.
+### Authentication & Onboarding
+ShowChats ensures a secure and personalized start for every user.
+- **Multi-Auth**: Support for Email, Google, and Apple Sign-In.
+- **Personalization**: A tailored onboarding flow capturing age, favorite genres, and interests to power discovery.
+- **Security**: Robust session persistence and encrypted password recovery.
 
-Features include:
-
-- Trending live rooms
-- Active conversations
-- Public entertainment discussions
-- Realtime messaging
-
-Non-authenticated users can browse live rooms in restricted mode but cannot fully interact with conversations.
-
----
-
-### Show Chats
-
-A dedicated entertainment discussion system.
-
-Users can:
-
-- Join movie and TV show conversations
-- Explore trending shows
-- Participate in community rooms
-- Engage in realtime discussions
+### The Gamification Loop
+Our engagement engine rewards users for simply being part of the conversation.
+- **XP Triggers**: Earn points by joining rooms, messaging, or inviting friends.
+- **Social Presence**: Progress through levels to showcase your status within the community.
 
 ---
 
-### Guide System
+## 💎 Membership Tiers
 
-The Guide page helps users discover structured live activity.
+Use the table below to understand the differences between standard and premium access.
 
-Categories include:
-
-- Live Now
-- Upcoming
-- Next
-- Later
-
-It provides a timeline-based discovery experience for ongoing and future conversations.
-
----
-
-## Profile System
-
-Each user has a customizable profile that reflects their activity and identity within the platform.
-
-### Features
-
-- Profile details (bio, interests, activity)
-- Activity history (rooms joined, chats participated in)
-- Engagement stats
-- Social presence inside the app
-
----
-
-## Gamification System
-
-ShowChats uses gamification to make the experience engaging and rewarding.
-
-### Core Mechanics
-
-- XP gained from activity
-- Level progression system
-- Engagement tracking
-- Activity-based rewards
-- Participation recognition in rooms
-
-### Reward Triggers
-
-Users earn XP and rewards by:
-
-- Joining live rooms
-- Sending messages
-- Staying active in conversations
-- Participating in trending shows
-- Inviting other users
-
-Gamification is designed to encourage consistent engagement and community participation.
+<div style={{ 
+  width: '100%', 
+  overflowX: 'auto', 
+  borderRadius: '8px', 
+  border: '1px solid var(--tw-prose-hr)',
+  backgroundColor: 'transparent' 
+}}>
+  <table style={{ width: '100%', minWidth: '500px', borderCollapse: 'collapse', margin: 0 }}>
+    <thead>
+      <tr style={{ borderBottom: '2px solid var(--tw-prose-hr)', textAlign: 'left' }}>
+        <th style={{ padding: '12px' }}>Feature</th>
+        <th style={{ padding: '12px' }}>Standard</th>
+        <th style={{ padding: '12px' }}>Premium</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style={{ borderBottom: '1px solid var(--tw-prose-hr)' }}>
+        <td style={{ padding: '12px' }}>**Rooms**</td>
+        <td style={{ padding: '12px' }}>Public Access</td>
+        <td style={{ padding: '12px' }}>Private Room Creation</td>
+      </tr>
+      <tr style={{ borderBottom: '1px solid var(--tw-prose-hr)' }}>
+        <td style={{ padding: '12px' }}>**Visuals**</td>
+        <td style={{ padding: '12px' }}>Standard UI</td>
+        <td style={{ padding: '12px' }}>Badges & Identity Markers</td>
+      </tr>
+      <tr>
+        <td style={{ padding: '12px' }}>**Expression**</td>
+        <td style={{ padding: '12px' }}>Text / Emoji</td>
+        <td style={{ padding: '12px' }}>Custom GIFs & Stickers</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ---
 
-## Referral & Invite System
+## ⚙️ Technology Stack
 
-ShowChats supports a built-in growth system through referrals.
+Built for performance and scalability using a modern mobile stack.
 
-### Features
-
-- Unique invite links per user
-- Referral tracking
-- Friend onboarding via invites
-- Private room invitations (premium users)
-
----
-
-## Premium Features
-
-Premium users unlock advanced social and expressive capabilities.
-
-### Private Rooms
-
-- Create private live rooms
-- Invite selected members
-- Control access and participation
-- Leave or manage rooms freely
+| Category | Technology |
+| :--- | :--- |
+| **Frontend** | React Native, Expo, TypeScript |
+| **Styling** | NativeWind, TailwindCSS |
+| **State** | Zustand, React Query |
+| **Backend** | Supabase (Realtime, Auth, Database) |
 
 ---
 
-### Expression & Customization
+## 🎯 Product Vision
 
-Premium users gain access to enhanced personalization features:
-
-- Custom GIF usage in chats
-- Sticker packs for conversations
-- Avatar badges and identity markers
-- Exclusive visual enhancements in chat rooms
-
-These features enhance self-expression and visibility within the community.
-
----
-
-## Technology Stack
-
-- React Native
-- Expo
-- TypeScript
-- NativeWind
-- TailwindCSS
-- Zustand
-- React Query
-- Supabase Realtime
-
----
-
-## Product Vision
-
-ShowChats is built to merge entertainment and social interaction through realtime communication.
-
-It focuses on:
-
-- Live engagement
-- Community-driven discussions
-- Gamified interaction systems
-- Social discovery
-- Premium expression features
-- Scalable realtime architecture
+ShowChats is built to merge entertainment and social interaction. We focus on **live engagement**, **community-driven discussions**, and a **gamified interaction system** that rewards users for their participation in the entertainment ecosystem.

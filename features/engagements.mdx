@@ -3,114 +3,66 @@ title: Realtime Engagement System
 description: First-time messages, join events, and reaction surges in live rooms
 ---
 
-# Realtime Engagement System
+# ⚡ Realtime Engagement System
 
-The Engagement System powers dynamic interactions inside live rooms, including message highlights, join events, and reaction surges.
-
-It enhances social energy and visibility inside active conversations.
+The Realtime Engagement System is the "social pulse" of the platform. It transforms static chat feeds into dynamic, high-energy environments by surfacing key interaction events like first-time participation and engagement surges.
 
 ---
 
-## Overview
+## 🗺️ Dynamic Social Signals
 
-The system tracks and processes:
+Engagement events are designed to boost the visibility of active participants and encourage others to join the conversation.
 
-- First-time user messages
-- User join events
-- Reaction surges (likes, emojis, interactions)
-- Real-time engagement spikes inside rooms
+<div className="flex flex-wrap gap-10 items-center mb-12">
+  <div className="flex-1 min-w-[320px]">
+    ### Breaking the Ice
+    When a user contributes for the first time, the system prioritizes their visibility to foster a welcoming environment.
+    
+    *   **First-Time Highlights**: Unique visual indicators for a user's first message in a specific room.
+    *   **Join Events**: Instant broadcast of entry events to maintain a sense of live presence.
+    *   **Surge States**: Rapid clusters of joins or reactions trigger room-wide "Trending" highlights.
+  </div>
 
----
 
-## First-Time Messages
-
-When a user sends a message in a room for the first time:
-
-### Behavior
-
-- Message is highlighted visually
-- A subtle “first message” indicator is attached
-- Optional system badge may be shown in chat feed
-
-### Purpose
-
-- Encourages participation
-- Helps new users integrate into conversations
-- Adds social visibility for onboarding engagement
+</div>
 
 ---
 
-## Join Events (Room Entry Surges)
+## 🚦 Engagement Categories
 
-When users join a live room:
+The system processes three primary event types to drive room energy.
 
-### Behavior
+<div className="flex items-center gap-2 mb-4">
+  <Icon icon="bolt" className="text-primary" />
+  <span className="font-bold text-lg">Activity Triggers</span>
+</div>
 
-- Join event is broadcast in realtime
-- Room activity counter updates instantly
-- Presence state is updated for all users
-
-### Surge Detection
-
-If multiple users join within a short time window:
-
-- A “join surge” state is triggered
-- Room may be temporarily highlighted as trending
-- Activity feed is boosted
+| Event Type | Trigger Logic | UI Impact |
+| :--- | :--- | :--- |
+| **First Message** | User's `null` history in specific `room_id`. | Message highlighting & "New Member" badge. |
+| **Join Surge** | High-velocity `presence` entries. | Instant population count & trending room status. |
+| **Reaction Surge** | High-volume emoji clusters on a single ID. | Message animations & increased feed visibility. |
 
 ---
 
-## Reaction System
+## ⚙️ Realtime Architecture
 
-Users can react to messages using emojis or quick reactions.
+To ensure interactions feel "alive," the system leverages a high-speed event layer:
 
-### Behavior
-
-- Reactions update in real time
-- Multiple users can react simultaneously
-- Reaction counts are aggregated instantly
-
-### Surge Logic
-
-A reaction surge occurs when:
-
-- High volume of reactions happens in a short time
-- Specific messages gain rapid engagement
-
-### Effects
-
-- Message highlight animation
-- Increased visibility in feed
-- Potential “trending message” state inside room
+*   **Broadcast Channels**: Uses WebSocket/Supabase Realtime to push reaction aggregates without heavy database writes.
+*   **Presence Sync**: Tracks user entry and exit events to update the "Live Now" counter instantly.
+*   **Aggregation Logic**: Temporarily buffers high-volume reactions to prevent UI flickering while maintaining live updates.
 
 ---
 
-## Realtime Processing
+## 🧠 Core Philosophy
 
-All engagement events are processed through the realtime layer:
+The Engagement System is built on **Social Validation**. By highlighting first-time contributions and visualizing "surges" in activity, the platform validates user participation and creates a feedback loop that sustains conversation energy.
 
-- WebSocket / Supabase Realtime channels
-- Event-based updates
-- Immediate UI synchronization
+> **Join Event** → **Reaction Surge** → **Community Momentum**
 
 ---
 
-## System Purpose
-
-This system is designed to:
-
-- Increase room activity visibility
-- Encourage user participation
-- Create dynamic social energy
-- Surface trending interactions in real time
-
----
-
-## Integration
-
-The engagement system integrates with:
-
-- Live Rooms
-- Notifications
-- Gamification (XP rewards)
-- Profile activity tracking
+<Note>
+  **Performance Note**: For reaction surges, use client-side throttling to ensure that a massive wave of emojis doesn't degrade performance on lower-end mobile devices.
+</Note>

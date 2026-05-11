@@ -5,100 +5,103 @@ description: Account creation flow using email/password or OAuth providers
 
 # Sign Up
 
-The Sign Up flow allows new users to create a ShowChats account using email/password or supported OAuth providers.
+The Sign Up flow enables new users to join ShowChats. Depending on the chosen method, the system handles identity verification through either email confirmation or trusted OAuth providers.
 
 ---
 
-## Supported Methods
+## 🛠 Registration Overview
 
-- Email & Password
-- Google Sign-Up
-- Apple Sign-Up
+<div style={{ 
+  display: 'flex', 
+  flexWrap: 'wrap', 
+  gap: '32px', 
+  alignItems: 'flex-start',
+  marginBottom: '40px'
+}}>
 
----
+  <div style={{ flex: '1 1 300px', minWidth: '300px' }}>
+    ### Supported Methods
+    - **Email & Password**: Requires manual verification.
+    - **Google Sign-In**: Instant account creation.
+    - **Apple Sign-In**: Instant account creation.
 
-## Email & Password Sign-Up Flow
+    ### Account Activation
+    - **Email/Password**: Accounts remain **inactive** until the secure link sent via email is clicked.
+    - **OAuth**: Identity is pre-verified by the provider; the session is created **immediately**.
+  </div>
 
-1. User submits registration details
-2. Supabase creates a new user account
-3. An email verification link is sent to the user
-4. User must verify their email before signing in
-5. After verification, user can proceed to Sign In
+  <div style={{ flex: '0 1 250px', margin: '0 auto' }}>
+    <img 
+      src="/images/sign-up.jpeg" 
+      alt="Sign Up Screen"
+      style={{ 
+        borderRadius: '16px', 
+        border: '1px solid #e1e4e8', 
+        width: '100%',
+        maxWidth: '250px',
+        boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
+      }}
+    />
+  </div>
 
-### Email Verification Requirement
-
-For email/password accounts:
-
-- Account remains inactive until email is verified
-- Verification is completed via a secure link sent to the user’s email
-- Only verified users can successfully authenticate
-
----
-
-## OAuth Sign-Up Flow
-
-For OAuth providers (Google / Apple):
-
-1. User authenticates via provider
-2. Provider confirms identity and email ownership
-3. Supabase creates or links the user account
-4. Email is automatically considered verified
-5. Session is immediately created
-
----
-
-## Session Creation
-
-After successful authentication (either via email verification + sign-in OR OAuth), Supabase returns a session object.
-
-This session is immediately used to authenticate the user in the application.
+</div>
 
 ---
 
-## Session Structure
+## 🔄 Sign-Up Workflows
 
-The session includes:
+Comparing the registration logic for different provider types:
 
-- **Access Token**
-- **Refresh Token**
-- **Expiration Timestamp**
 
----
 
-## Access Token
-
-The access token is a short-lived credential used to authenticate requests to protected resources.
-
-- Used for API and realtime requests
-- Attached automatically to authenticated calls
-- Expires after a short duration
+| Step | Email & Password | OAuth (Google/Apple) |
+| :--- | :--- | :--- |
+| **1. Submission** | User submits registration form | User authenticates via provider |
+| **2. Backend** | Supabase creates inactive user | Supabase links/creates active user |
+| **3. Verification** | **Required** (Email Link) | **Automatic** (Provider trust) |
+| **4. First Session** | Only after verification + Sign In | Created immediately |
 
 ---
 
-## Refresh Token
+## 🔐 Session Structure
 
-The refresh token is a long-lived credential used to maintain session continuity.
+Once authenticated, Supabase returns a **Session Object**. This object is persisted locally to maintain the user's logged-in state.
 
-- Used to generate new access tokens
-- Stored securely on the device
-- Never exposed in requests or UI
+<div style={{ width: '100%', overflow: 'hidden', marginTop: '20px' }}>
+  <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+    <table style={{ width: '100%', minWidth: '500px', borderCollapse: 'collapse' }}>
+      <thead>
+        <tr style={{ borderBottom: '2px solid #e1e4e8', textAlign: 'left' }}>
+          <th style={{ padding: '12px 8px' }}>Credential</th>
+          <th style={{ padding: '12px 8px' }}>Persistence</th>
+          <th style={{ padding: '12px 8px' }}>Usage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style={{ borderBottom: '1px solid #f0f0f0' }}>
+          <td style={{ padding: '12px 8px' }}>**Access Token**</td>
+          <td style={{ padding: '12px 8px' }}>Memory</td>
+          <td style={{ padding: '12px 8px' }}>Short-lived token for API & Realtime auth.</td>
+        </tr>
+        <tr style={{ borderBottom: '1px solid #f0f0f0' }}>
+          <td style={{ padding: '12px 8px' }}>**Refresh Token**</td>
+          <td style={{ padding: '12px 8px' }}>Secure Store</td>
+          <td style={{ padding: '12px 8px' }}>Long-lived credential used to renew Access Tokens.</td>
+        </tr>
+        <tr>
+          <td style={{ padding: '12px 8px' }}>**Expires At**</td>
+          <td style={{ padding: '12px 8px' }}>Metadata</td>
+          <td style={{ padding: '12px 8px' }}>Timestamp used by the client to trigger auto-refresh.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 ---
 
-## Session Lifecycle
+## 🛡️ Security Considerations
 
-1. User signs up
-2. If email/password → verification is required before sign-in
-3. If OAuth → session is created immediately
-4. Access token is used for authenticated requests
-5. Refresh token renews session when access token expires
-6. User remains logged in without interruption
-
----
-
-## Security Notes
-
-- Email verification ensures account ownership
-- OAuth providers handle identity verification
-- Tokens are securely stored on device
-- Sessions are automatically refreshed when needed
+- **Identity Verification**: Email verification ensures users cannot register with addresses they do not own.
+- **Token Encapsulation**: Refresh tokens are never exposed in application logs or UI state.
+- **Seamless Continuity**: The session lifecycle management allows users to remain logged in across app restarts without re-authenticating, provided the refresh token remains valid.

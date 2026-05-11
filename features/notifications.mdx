@@ -3,34 +3,71 @@ title: Notifications
 description: Real-time and push notification system for user engagement
 ---
 
-# Notifications
+# 🔔 Notifications
 
-The Notification system keeps users informed about activity across the platform.
-
----
-
-## Types of Notifications
-
-- New messages in joined rooms
-- Room invitations
-- System updates
-- Engagement rewards
-- Referral activity
+The Notification system is the platform's **Re-engagement Engine**. It ensures users stay connected to live conversations and system updates through a mix of immediate alerts and persistent logs.
 
 ---
 
-## Delivery Channels
+## 🗺️ Communication Layers
 
-- In-app notifications
-- Push notifications (mobile)
-- Realtime updates
+<div className="flex flex-wrap gap-10 items-center mb-12">
+  <div className="flex-1 min-w-[320px]">
+    ### Multi-Channel Delivery
+    Notifications are optimized for both active usage and background re-engagement.
+    
+    *   **Real-time Alerts**: In-app banners that appear during an active session.
+    *   **Push Notifications**: Mobile alerts designed to bring users back to live rooms.
+    *   **Notification Center**: A dedicated inbox for retrieving and managing missed activity.
+  </div>
+
+  <div className="flex-none w-[220px] mx-auto">
+    <img 
+      className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg"
+      src="/images/notifications.jpeg" 
+      alt="Notifications Interface"
+    />
+  </div>
+</div>
 
 ---
 
-## Behavior
+## 🚦 Notification Matrix
 
-Notifications are:
+System activity is categorized and prioritized to ensure users only receive high-relevance alerts.
 
-- Delivered in real time where possible
-- Stored for later retrieval
-- Prioritized based on engagement relevance
+<div className="flex items-center gap-2 mb-4">
+  <Icon icon="bell-on" className="text-primary" />
+  <span className="font-bold text-lg">Alert Categories</span>
+</div>
+
+| Type | Content | Priority |
+| :--- | :--- | :--- |
+| **Social** | Room invitations & new messages | High |
+| **Rewards** | XP gains, level-ups, & streaks | Medium |
+| **Growth** | Referral activity & successful invites | Medium |
+| **System** | Platform updates & service alerts | Low |
+
+---
+
+## ⚙️ Core Behavior
+
+The system is architected to balance instant delivery with efficient data storage:
+
+*   **Real-time Sync**: Leverages a persistent connection to broadcast alerts the moment an event occurs.
+*   **Persistent Storage**: All notifications are stored in the database, allowing for historical retrieval and "mark as read" state management.
+*   **Engagement Filtering**: Prioritizes alerts from rooms or topics where the user shows the highest frequency of interaction.
+
+---
+
+## 🧠 Core Philosophy
+
+The Notification system aims for **Meaningful Interruption**. By focusing on real-time social events and personal milestones (like rewards and referrals), the platform ensures that every alert provides immediate value to the user.
+
+> **Trigger Event** → **Intelligent Priority** → **Multi-Channel Delivery**
+
+---
+
+<Note>
+  **Technical Note**: Push notifications are managed via device tokens. Ensure these are refreshed in the `profiles` table upon every app launch to maintain delivery reliability.
+</Note>

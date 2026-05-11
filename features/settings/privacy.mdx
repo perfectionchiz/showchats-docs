@@ -3,39 +3,72 @@ title: Privacy & Safety
 description: User safety controls including blocked users management
 ---
 
-# Privacy & Safety
+# 🛡️ Privacy & Safety
 
-This section provides users with control over their interactions and safety preferences.
-
----
-
-## Blocked Users
-
-Users can manage a list of blocked accounts.
-
-### Behavior
-
-- Blocked users cannot:
-  - Send messages
-  - Join private interactions
-  - Engage in direct communication
-
-- Blocking is enforced at the system level across all features
+The Privacy & Safety system is built to provide users with absolute control over their social environment. By enforcing strict interaction boundaries, the platform ensures a secure and respectful experience for every community member.
 
 ---
 
-## Purpose
+## 🗺️ Interaction Boundaries
 
-The privacy system ensures:
+Users can dynamically manage who is allowed to interact with them, ensuring that the social experience remains positive and consensual.
 
-- Safe user interactions
-- Control over unwanted communication
-- Platform-wide enforcement of user boundaries
+<div className="flex flex-wrap gap-10 items-center mb-12">
+  <div className="flex-1 min-w-[320px]">
+    ### Safety Enforcement
+    Privacy controls are integrated into the core messaging and room logic to prevent unwanted engagement.
+    
+    *   **Total Isolation**: Blocked users are restricted from all forms of communication.
+    *   **System-Wide Sync**: Once a block is initiated, the restriction is applied instantly across public and private spaces.
+    *   **User Autonomy**: Manage a centralized list of blocked accounts to maintain personal boundaries.
+  </div>
+
+  <div className="flex-none w-[250px] mx-auto">
+    <img 
+      className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg"
+      src="/images/privacy.jpeg" 
+      alt="Privacy Settings Interface"
+    />
+  </div>
+</div>
 
 ---
 
-## Future Enhancements
+## 🚦 Safety Logic
 
-- Report user system
-- Advanced privacy controls
-- Content filtering preferences
+The platform applies a zero-tolerance filter to ensure that blocked accounts cannot bypass user restrictions.
+
+<div className="flex items-center gap-2 mb-4">
+  <Icon icon="user-lock" className="text-primary" />
+  <span className="font-bold text-lg">Enforcement Matrix</span>
+</div>
+
+| Interaction Type | Blocked User Capability | System Behavior |
+| :--- | :--- | :--- |
+| **Messaging** | **Restricted** | Messages are blocked at the database level. |
+| **Private Rooms** | **Restricted** | Cannot join or be invited to private sessions. |
+| **Direct Engagement** | **Restricted** | Visibility and interaction tools are disabled. |
+
+---
+
+## ⚙️ Core Purpose
+
+The system architecture focuses on three pillars of user protection:
+
+*   **Secure Environments**: Provides the tools necessary to curate a safe social space.
+*   **Unwanted Communication**: Eliminates harassment or disruptive behavior through immediate blocking.
+*   **Boundary Enforcement**: Ensures that user preferences are respected platform-wide, from public show chats to private groups.
+
+---
+
+## 🧠 Core Philosophy
+
+Privacy & Safety is built on **Control**. We believe that a high-energy social platform can only thrive if users feel empowered to define their own interaction limits. Safety is not a feature—it is the foundation of the community experience.
+
+> **Set Boundary** → **System Enforcement** → **Secure Interaction**
+
+---
+
+<Note>
+  **Future Roadmap**: We are actively developing a **Report User** system and advanced **Content Filtering** to further enhance the safety toolset for all members.
+</Note>

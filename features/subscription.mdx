@@ -3,155 +3,85 @@ title: Subscription
 description: In-app purchase system for iOS and Android premium access
 ---
 
-# Subscription System
+# 💳 Subscription System
 
-The Subscription system manages premium access using native in-app purchases (IAP) on iOS and Google Play Billing on Android.
-
-It handles billing, entitlement validation, and access control for premium features.
+The Subscription system manages the end-to-end lifecycle of premium access. By integrating natively with **Apple In-App Purchases (IAP)** and **Google Play Billing**, it ensures a secure, platform-compliant flow for unlocking enhanced features.
 
 ---
 
-## Platforms Supported
+## 🗺️ Subscription Plans
 
-- iOS (Apple In-App Purchase)
-- Android (Google Play Billing)
+ShowChats provides two billing tiers to accommodate different user needs. Both tiers unlock identical premium capabilities.
 
----
+<div className="flex items-center gap-2 mb-4">
+  <Icon icon="credit-card" className="text-primary" />
+  <span className="font-bold text-lg">Billing Tiers</span>
+</div>
 
-## Subscription Plans
-
-ShowChats supports two billing intervals:
-
-### Monthly Plan
-
-- Billed every month
-- Auto-renews unless cancelled
-- Best for flexible usage
-
-### Annual Plan
-
-- Billed once per year
-- Discounted compared to monthly plan
-- Best value for long-term users
+| Plan | Billing Cycle | Best For |
+| :--- | :--- | :--- |
+| **Monthly** | Every 30 Days | Flexible usage and short-term access. |
+| **Annual** | Every 12 Months | Long-term value with a significant discount. |
 
 ---
 
-## Premium Features Included
+## 🚦 Purchase & Validation Flow
 
-Both plans unlock the same benefits:
+To maintain system integrity, all transactions follow a strict client-to-server validation sequence.
 
-- Private room creation
-- Custom GIF usage
-- Sticker packs
-- Avatar badges
-- Enhanced profile visibility
+<div className="flex flex-wrap gap-10 items-center mb-12">
+  <div className="flex-1 min-w-[320px]">
+    ### Secure Entitlement Logic
+    The backend serves as the single source of truth, ensuring that premium features are only granted after verified payment.
+    
+    1. **Initiate**: User selects a plan and triggers the native (iOS/Android) payment sheet.
+    2. **Process**: Payment is handled securely by the App Store or Google Play.
+    3. **Validate**: The receipt or purchase token is sent to the backend for server-side verification.
+    4. **Activate**: Once validated, the user's status is updated to "Premium" in the database.
+  </div>
 
----
-
-## Purchase Flow
-
-### iOS (App Store IAP)
-
-1. User selects a subscription plan (monthly or annual)
-2. Apple purchase sheet is displayed
-3. Payment is processed via App Store
-4. Apple returns purchase receipt
-5. Receipt is validated server-side
-6. Subscription entitlement is activated
-
----
-
-### Android (Google Play Billing)
-
-1. User selects a subscription plan (monthly or annual)
-2. Google Play Billing flow is initiated
-3. Payment is processed via Google Play
-4. Purchase token is returned
-5. Token is validated server-side
-6. Subscription entitlement is activated
+  <div className="flex-none w-[220px] mx-auto">
+    <img 
+      className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg"
+      src="/images/subscription.jpeg" 
+      alt="Subscription Logic"
+    />
+  </div>
+</div>
 
 ---
 
-## Receipt Validation
+## ⚙️ Subscription States
 
-All purchases must be validated on the backend.
+The system tracks the lifecycle of a subscription to manage access control dynamically.
 
-Validation ensures:
-
-- Purchase authenticity
-- Correct plan (monthly vs annual)
-- Prevention of fake entitlements
-- Secure premium activation
-
----
-
-## Subscription State
-
-Each user has a subscription status:
-
-- `free` → No active subscription
-- `active_monthly` → Active monthly plan
-- `active_annual` → Active annual plan
-- `expired` → Subscription ended
-- `pending` → Awaiting validation
+| Status | Description | Access Level |
+| :--- | :--- | :--- |
+| `free` | No active subscription found. | Standard Features |
+| `active_monthly` | Valid monthly billing cycle. | Premium Features |
+| `active_annual` | Valid yearly billing cycle. | Premium Features |
+| `expired` | Billing failed or term ended. | Standard Features |
+| `pending` | Awaiting server-side verification. | Standard Features |
 
 ---
 
-## Billing Behavior
+## 🛠️ Key Capabilities
 
-### Monthly Plan
-- Renews automatically every 30 days
-- Can be cancelled at any time
-- Access remains until billing period ends
-
-### Annual Plan
-- Renews every 12 months
-- Lower effective cost
-- Best for committed users
+*   **Platform Native**: Fully integrated with iOS and Android billing systems for a seamless checkout experience.
+*   **Restore Purchases**: Allows users to regain access on new devices by re-syncing native store receipts with the backend.
+*   **Feature Gating**: Automatically toggles private room creation, custom stickers, and GIF usage based on the validated status.
+*   **Auto-Renewal**: Manages recurring billing cycles with access maintained until the end of the paid period.
 
 ---
 
-## Access Control
+## 🧠 Core Philosophy
 
-Subscription state determines feature access:
+The Subscription system is built on **Security and Trust**. By relying on server-side validation and never trusting client-side state alone, the platform prevents unauthorized access while ensuring legitimate subscribers receive a reliable, uninterrupted premium experience.
 
-### Free Users
-- Join public rooms
-- View content
-- Limited interactions
-
-### Premium Users (Monthly / Annual)
-- Create private rooms
-- Use stickers & GIFs
-- Access enhanced features
+> **Native Payment** → **Server Validation** → **Entitlement Activation**
 
 ---
 
-## Restore Purchases
-
-Users can restore subscriptions on new devices:
-
-- iOS: Apple restore purchases API
-- Android: Google Play restore flow
-
-Restoration syncs entitlement with backend source of truth.
-
----
-
-## Security Considerations
-
-- Backend is the single source of truth for subscription state
-- Client purchase state is never trusted alone
-- Receipts and tokens are always validated server-side
-- Subscription status is derived from verified billing records
-
----
-
-## System Integration
-
-Subscription system integrates with:
-
-- Authentication (user identity)
-- Profile (premium badge + status)
-- Gamification (premium rewards in future)
-- Feature gating system
+<Note>
+  **Developer Note**: Always use the `is_premium` flag derived from the backend for feature gating. Never cache the subscription state indefinitely on the device without periodic re-validation.
+</Note>

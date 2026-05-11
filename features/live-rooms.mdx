@@ -3,50 +3,81 @@ title: Live Rooms
 description: Realtime social conversation system for live interactions
 ---
 
-# Live Rooms
+# 🎙️ Live Rooms
 
-Live Rooms are the core realtime interaction system in ShowChats, enabling users to participate in ongoing conversations around entertainment content.
-
----
-
-## Overview
-
-Live Rooms allow users to:
-
-- Join realtime conversations
-- Engage with other users
-- Participate in trending discussions
-- Discover active communities
+Live Rooms are the heart of the realtime interaction system. They provide a persistent, high-concurrency environment where users engage in live discussions synchronized with entertainment events.
 
 ---
 
-## Room Types
+## 🗺️ Interaction Logic
 
-### Public Rooms
-- Accessible to all users
-- Limited interaction for non-authenticated users
+{/* Public & Show Rooms */}
+<div className="flex flex-wrap gap-10 items-center mb-12">
+  <div className="flex-1 min-w-[320px]">
+    ### Public & Show-Based Rooms
+    These rooms are centered around specific media assets or general topics.
+    
+    *   **Contextual Sync**: Show-based rooms automatically link to movie or series metadata.
+    *   **Discovery**: Trending rooms are ranked dynamically based on message velocity and active presence.
+    *   **Scalability**: Built on Supabase Realtime for low-latency broadcasting.
+  </div>
 
-### Trending Rooms
-- Ranked based on engagement activity
-- Highlighted on the Home screen
+<div className="flex flex-col md:flex-row gap-4 justify-center items-center w-full max-w-4xl mx-auto">
+  <div className="flex-1">
+    <img 
+      className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xl w-full h-auto"
+      src="/images/live-room-silent.jpeg" 
+      alt="Live Room Interface"
+    />
+  </div>
+  <div className="flex-1">
+    <img 
+      className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xl w-full h-auto"
+      src="/images/live-rooms.jpeg" 
+      alt="Live Room Interface"
+    />
+  </div>
 
-### Show-Based Rooms
-- Dedicated to movies, series, and entertainment topics
+</div>
+</div>
 
 ---
 
-## Realtime Behavior
+## 🚦 Access Control
 
-Live Rooms operate using a persistent realtime connection:
+User permissions are tiered to maintain room quality while encouraging participation.
 
-- Messages are synced instantly
-- User presence is tracked
-- Activity updates are broadcast in real time
+<div className="flex items-center gap-2 mb-4">
+  <Icon icon="shield-check" className="text-primary" />
+  <span className="font-bold text-lg">Permission Matrix</span>
+</div>
+
+| Role | Access Level | Capabilities |
+| :--- | :--- | :--- |
+| **Guest** | View-Only | Can read messages but cannot broadcast. |
+| **Authenticated** | Standard | Full participation, stickers, and profile presence. |
+| **Premium** | Enhanced | Priority ranking and exclusive gamification levels. |
 
 ---
 
-## Access Control
+## ⚙️ Realtime Architecture
 
-- Guests → View-only access
-- Authenticated users → Full participation
-- Premium users → Enhanced interactions (future expansion)
+The engine behind Live Rooms transitions the application from a standard database to a live broadcast system:
+
+*   **Presence Tracking**: Monitors who is currently in the room using `presence_diff` events.
+*   **Broadcast Engine**: Low-latency message delivery for transient data (like typing indicators).
+*   **Postgres Changes**: Realtime synchronization for the primary message thread to ensure data persistence.
+
+---
+
+## 🧠 Core Philosophy
+
+Live Rooms are designed to be **Context-Aware**. By tying rooms to specific shows or trending topics, we ensure that social interactions are relevant, driving higher user retention and deeper engagement.
+
+> **Event Trigger** → **Realtime Subscription** → **Live Interaction**
+
+---
+
+<Note>
+  **Developer Note**: Ensure your TanStack Query implementation for messages uses `onUpdate` callbacks to prevent "ghosting" during high-concurrency spikes.
+</Note>

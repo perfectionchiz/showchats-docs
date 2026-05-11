@@ -3,46 +3,71 @@ title: Gamification
 description: Engagement system based on XP, levels, and rewards
 ---
 
-# Gamification System
+# 🎮 Gamification System
 
-The Gamification system enhances user engagement through rewards, progression, and activity tracking.
-
----
-
-## Core Mechanics
-
-- XP (Experience Points)
-- Level progression
-- Engagement tracking
-- Reward system
-- Referral incentives
+The Gamification system is the platform's **incentive layer**. It transforms standard social interactions into a rewarding progression journey, encouraging consistent participation through XP, levels, and milestone rewards.
 
 ---
 
-## XP Sources
+## 🗺️ Progression Logic
 
-Users earn XP by:
+<div className="flex flex-wrap gap-10 items-center mb-12">
+  <div className="flex-1 min-w-[320px]">
+    ### The Feedback Loop
+    Gamification creates a continuous cycle of engagement by validating every positive action a user takes.
+    
+    *   **Activity Tracking**: Every message and room entry is logged to calculate contributions.
+    *   **Level Advancement**: As users accumulate XP, they unlock higher tiers of recognition.
+    *   **Growth Incentives**: Referral mechanics reward users for expanding the community.
+  </div>
 
-- Joining live rooms
-- Sending messages
-- Staying active in conversations
-- Inviting users via referrals
+  <div className="flex-none w-[280px] mx-auto">
+    <img 
+      className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg"
+      src="/images/gamification.jpeg" 
+      alt="Gamification Progress"
+    />
+  </div>
+</div>
 
 ---
 
-## Progression System
+## 🚦 XP & Reward Matrix
 
-- XP contributes to user level
-- Higher levels unlock recognition and rewards
-- Progress is tracked in user profile
+Experience Points (XP) are the primary currency of the progression system, earned through various engagement signals.
+
+<div className="flex items-center gap-2 mb-4">
+  <Icon icon="star" className="text-primary" />
+  <span className="font-bold text-lg">Earning Mechanics</span>
+</div>
+
+| Source | Action | System Impact |
+| :--- | :--- | :--- |
+| **Social** | Sending messages in rooms | High frequency XP gain. |
+| **Presence** | Staying active in live rooms | Passive XP accumulation over time. |
+| **Growth** | Successful user referrals | Bulk XP and exclusive rewards. |
+| **Loyalty** | Daily login streaks | Multiplier for daily XP gains. |
 
 ---
 
-## Purpose
+## ⚙️ Core Capabilities
 
-Gamification is designed to:
+The system handles high-velocity data to ensure rewards feel instantaneous and impactful:
 
-- Increase user engagement
-- Encourage participation
-- Reward consistent activity
-- Drive platform growth
+*   **XP Progression**: Dynamically calculates the gap between the current level and the next milestone.
+*   **Level System**: A tiered hierarchy displayed on user profiles to indicate platform seniority.
+*   **Real-time Feedback**: Notifies users immediately when they hit a milestone or earn a significant reward.
+
+---
+
+## 🧠 Core Philosophy
+
+Gamification is designed to drive **Meaningful Participation**. By rewarding quality interactions—like staying active in conversations and inviting friends—the platform ensures that growth is powered by genuine community engagement rather than passive consumption.
+
+> **Engage** → **Earn XP** → **Level Up**
+
+---
+
+<Note>
+  **Technical Note**: To ensure a smooth UI, XP updates should be handled optimistically on the client while the Supabase `gamification` function validates the transaction on the backend.
+</Note>

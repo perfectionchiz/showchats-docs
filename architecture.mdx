@@ -3,54 +3,60 @@ title: Architecture
 description: System architecture and technical design of the ShowChats mobile application
 ---
 
-# Architecture
+# 🏗️ Architecture
 
-ShowChats is built using a modular, feature-driven architecture designed for scalability, maintainability, and realtime performance.
-
-The system is structured around clear domain boundaries, separating concerns between UI, business logic, state management, and external services.
+**ShowChats** is built using a modular, **feature-driven architecture** designed for scalability, maintainability, and realtime performance. The system is structured around clear domain boundaries, separating concerns between UI, business logic, state management, and external services.
 
 ---
 
-## High-Level Overview
+## 🏛️ High-Level Overview
 
-The application is composed of the following core layers:
+The application is composed of five core layers. Each layer is isolated to ensure predictable data flow and easier scalability.
 
-- Presentation Layer (UI)
-- Feature Layer (Domain Modules)
-- State Management Layer
-- Service Layer (API & External Integrations)
-- Realtime Layer
 
-Each layer is isolated to ensure predictable data flow and easier scalability.
 
----
+### Layer Definitions
 
-## Tech Stack
-
-- React Native (Expo)
-- TypeScript
-- Expo Router (Navigation)
-- NativeWind (TailwindCSS for styling)
-- Zustand (Client State Management)
-- React Query (Server State Management)
-- Supabase (Auth, Database, Realtime)
+*   **Presentation Layer (UI):** Focused on rendering and user interaction using atomic design.
+*   **Feature Layer (Domain Modules):** Contains business logic specific to app domains (e.g., Chat, Auth).
+*   **State Management Layer:** Handles synchronization between local UI state and server cache.
+*   **Service Layer (API & External Integrations):** The gateway to Supabase and 3rd party SDKs.
+*   **Realtime Layer:** Manages persistent WebSocket connections for instant messaging.
 
 ---
 
-## Project Structure
+## 🛠️ Tech Stack
 
-The codebase follows a feature-based architecture rather than a purely technical split.
+Our stack is optimized for developer velocity and native-grade fluid performance.
 
-```txt id="arch-structure"
+| Tool | Category | Key Benefit |
+| :--- | :--- | :--- |
+| **React Native (Expo)** | Framework | Cross-platform native performance. |
+| **TypeScript** | Language | Robust type-safety and developer tooling. |
+| **Expo Router** | Navigation | Context-aware, file-based routing. |
+| **NativeWind** | Styling | Rapid UI development with Tailwind CSS. |
+| **Zustand** | Client State | Light, fast, and scalable global state. |
+| **React Query** | Server State | Powerful caching and optimistic UI updates. |
+| **Supabase** | Backend | Realtime Database, Auth, and Storage. |
+
+---
+
+## 📂 Project Structure
+
+The codebase follows a **feature-based architecture** rather than a purely technical split, allowing for better code discovery and modularity.
+
+```bash id="arch-structure"
 src/
-├── app/              # Expo Router (navigation & screens)
-├── components/       # Shared UI components
-├── features/         # Domain-based modules
-├── hooks/            # Reusable hooks
-├── services/         # API + external integrations
-├── store/            # Zustand global state
-├── models/           # TypeScript data models
-├── assets/           # Images, icons, gifs, stickers
-├── utils/            # Helper functions
-├── constants/        # App constants
-└── lib/  
+├── app/              # 🧭 Expo Router (navigation & screens)
+├── features/         # 🧩 Domain-based modules (Logic + UI per feature)
+│   ├── chat/         #   - Chat specific components, hooks, and types
+│   └── auth/         #   - Auth specific components, hooks, and types
+├── components/       # 🧱 Shared UI components (Atomic design)
+├── hooks/            # ⚓ Reusable global hooks
+├── services/         # 🔌 API + external integrations (Supabase client)
+├── store/            # 🧠 Zustand global state definitions
+├── models/           # 📝 TypeScript data models / interfaces
+├── assets/           # 🎨 Images, icons, gifs, and stickers
+├── utils/            # 🛠️ Helper functions and formatters
+├── constants/        # 📍 App constants (Colors, Config, API keys)
+└── lib/              # 🧪 Third-party configurations

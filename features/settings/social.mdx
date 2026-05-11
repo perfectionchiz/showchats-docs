@@ -3,29 +3,73 @@ title: Social & Referrals
 description: Invite system and user interaction controls
 ---
 
-# Social & Referrals
+# 🤝 Social & Referrals
 
-This section manages user-to-user interactions, invitations, and referral tracking.
-
----
-
-## Invite / Referral System
-
-Users can invite others to join ShowChats using a unique referral link.
-
-### Features
-
-- Unique invite link per user
-- Referral tracking system
-- Reward eligibility (via gamification system)
-- Onboarding attribution tracking
+The Social & Referrals system is the platform’s primary **Growth Engine**. It leverages a user-to-user invitation loop to expand the community while ensuring every successful referral is tracked and attributed back to the source for rewards.
 
 ---
 
-## Purpose
+## 🗺️ Referral Mechanics
 
-The referral system is designed to:
+The system provides a frictionless way for users to advocate for the platform and grow their social circle within the app.
 
-- Encourage organic user growth
-- Reward active users
-- Track acquisition sources
+<div className="flex flex-wrap gap-10 items-center mb-12">
+  <div className="flex-1 min-w-[320px]">
+    ### Organic Growth Loop
+    By turning users into ambassadors, the platform ensures high-quality acquisition through trusted social circles.
+    
+    *   **Unique Attribution**: Every user is assigned a permanent, unique referral ID.
+    *   **Onboarding Sync**: New users are automatically linked to their referrer upon account creation.
+    *   **Gamification Bridge**: Successful invites feed directly into the XP and Reward systems.
+  </div>
+
+  <div className="flex-none w-[220px] mx-auto">
+    <img 
+      className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg"
+      src="/images/referral.jpeg" 
+      alt="Referral Tracking Interface"
+    />
+  </div>
+</div>
+
+---
+
+## 🚦 System Capabilities
+
+The referral architecture manages the transition from an invite link to a verified active user.
+
+<div className="flex items-center gap-2 mb-4">
+  <Icon icon="share-nodes" className="text-primary" />
+  <span className="font-bold text-lg">Acquisition Features</span>
+</div>
+
+| Feature | Function | User Benefit |
+| :--- | :--- | :--- |
+| **Unique Invite Links** | Generates personalized URLs. | Effortless social sharing. |
+| **Attribution Tracking** | Maps new signups to the referrer. | Guaranteed reward eligibility. |
+| **Onboarding Capture** | Detects referral codes during setup. | Instant social connection. |
+| **Growth Analytics** | Backend tracking of referral success. | Transparent reward progression. |
+
+---
+
+## ⚙️ Core Purpose
+
+The system is architected to support three main pillars of platform expansion:
+
+*   **Organic Scaling**: Reduces reliance on traditional advertising by empowering users to grow the community.
+*   **Active Incentives**: Integrates with the **Gamification Engine** to reward users who contribute to the network effect.
+*   **Source Attribution**: Provides the data layer necessary to understand how users are discovering and joining the platform.
+
+---
+
+## 🧠 Core Philosophy
+
+Social & Referrals is built on **Social Capital**. By providing a structured way to invite and track new users, the platform rewards its most active members for their advocacy, turning individual participation into community growth.
+
+> **Generate Link** → **Invite Friend** → **Unlock Rewards**
+
+---
+
+<Note>
+  **Implementation Tip**: Ensure that referral codes are persisted in the `profiles` table during the onboarding flow. This ensures that even if a user completes the flow later, the attribution remains intact.
+</Note>

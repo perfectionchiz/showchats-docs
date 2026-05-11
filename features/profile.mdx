@@ -3,37 +3,71 @@ title: Profile
 description: User identity, activity, and engagement tracking system
 ---
 
-# Profile
+# 👤 Profile
 
-The Profile system represents a user’s identity and activity within ShowChats.
-
----
-
-## Overview
-
-Each user profile includes:
-
-- Basic user information
-- Activity history
-- Engagement statistics
-- Social interactions
+The Profile system serves as the central hub for a user’s identity. It consolidates personal metadata, social footprints, and progression metrics into a single, comprehensive interface.
 
 ---
 
-## Features
+## 🗺️ Identity & Activity
 
-- View joined rooms
-- Track message activity
-- Display engagement stats
-- Show personalization data
+<div className="flex flex-wrap gap-10 items-center mb-12">
+  <div className="flex-1 min-w-[320px]">
+    ### The User Dashboard
+    The profile is more than just a static bio; it is a dynamic record of a user's journey within the community.
+    
+    *   **Activity History**: Comprehensive logs of joined rooms and messaging history.
+    *   **Social Footprint**: Visualization of interactions and community presence.
+    *   **Personalization**: Management of user data and preferences established during onboarding.
+  </div>
+
+  <div className="flex-none w-[220px] mx-auto">
+    <img 
+      className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg"
+      src="/images/profile.jpeg" 
+      alt="User Profile Interface"
+    />
+  </div>
+</div>
 
 ---
 
-## Gamification Integration
+## 🎮 Progression & Rewards
 
-Profile is directly tied to:
+The Profile is the primary display layer for the platform's gamification engine, tracking how a user grows through engagement.
 
-- XP progression
-- Level system
-- Rewards tracking
-- Referral activity
+<div className="flex items-center gap-2 mb-4">
+  <Icon icon="trophy" className="text-primary" />
+  <span className="font-bold text-lg">Growth Metrics</span>
+</div>
+
+| Metric | System Component | Purpose |
+| :--- | :--- | :--- |
+| **XP & Levels** | Progression Engine | Quantifies total engagement and platform seniority. |
+| **Streaks** | Daily Activity | Tracks consecutive days of active participation. |
+| **Rewards** | Inventory System | Manages earned digital assets and utility unlocks. |
+| **Referrals** | Growth Tracking | Logs successful community invitations and bonuses. |
+
+---
+
+## ⚙️ Key Features
+
+The profile architecture is built to handle both social display and internal data tracking:
+
+*   **Engagement Stats**: Real-time counters for messages sent and rooms explored.
+*   **Joined Rooms**: A quick-access list of a user’s most frequented or recently joined communities.
+*   **State Management**: Seamlessly syncs with Supabase to ensure XP and Level-ups reflect instantly across the UI.
+
+---
+
+## 🧠 Core Philosophy
+
+The Profile system is designed to provide **Validation**. By visualizing streaks, levels, and activity, the platform rewards consistent engagement and provides users with a sense of ownership over their social status.
+
+> **Identity** → **Participation** → **Progression**
+
+---
+
+<Note>
+  **Technical Note**: Profile data, especially XP and Streaks, is fetched via TanStack Query with specific stale-time settings to ensure reward animations trigger correctly upon data refresh.
+</Note>

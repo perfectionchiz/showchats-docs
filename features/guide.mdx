@@ -3,32 +3,73 @@ title: Guide
 description: Structured discovery of live and scheduled rooms
 ---
 
-# Guide
+# 📅 Guide
 
-The Guide feature provides a structured timeline-based discovery system for live and upcoming rooms.
-
----
-
-## Categories
-
-### Live Now
-Active rooms currently in session
-
-### Upcoming
-Scheduled rooms starting soon
-
-### Next
-Rooms queued for near-future engagement
-
-### Later
-Longer-term scheduled sessions
+The Guide is the central navigation hub for discovery. It provides a structured, timeline-based view of the platform's social activity, allowing users to move seamlessly between what is happening **now** and what is planned for **later**.
 
 ---
 
-## Purpose
+## 🗺️ Timeline Discovery
 
-The Guide helps users:
+The Guide organizes content into chronological segments, ensuring users never miss a conversation.
 
-- Discover live content efficiently
-- Plan future participation
-- Explore structured conversations
+<div className="flex flex-wrap gap-10 items-center mb-12">
+  <div className="flex-1 min-w-[320px]">
+    ### Planning & Participation
+    The interface is designed to reduce "choice paralysis" by categorizing rooms based on time-sensitivity.
+    
+    *   **Live Discovery**: Immediate entry into active rooms.
+    *   **Future Planning**: View scheduled sessions to set reminders.
+    *   **Contextual Browsing**: Explore conversations based on their place in the daily schedule.
+  </div>
+
+  <div className="flex-none w-[220px] mx-auto">
+    <img 
+      className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg"
+      src="/images/guide.jpeg" 
+      alt="Guide Timeline UI"
+    />
+  </div>
+</div>
+
+---
+
+## 🚦 Navigation Categories
+
+The system segments rooms into four clear temporal zones:
+
+<div className="flex items-center gap-2 mb-4">
+  <Icon icon="clock" className="text-primary" />
+  <span className="font-bold text-lg">Timeline Segments</span>
+</div>
+
+| Category | Definition | User Action |
+| :--- | :--- | :--- |
+| **Live Now** | Rooms currently in session. | **Join Now** |
+| **Upcoming** | Rooms starting within the next hour. | **Set Alert** |
+| **Next** | Rooms queued for near-future engagement. | **Browse Details** |
+| **Later** | Long-term scheduled sessions. | **Add to Calendar** |
+
+---
+
+## ⚙️ Core Purpose
+
+The Guide transition users from random discovery to **intentional participation**:
+
+*   **Efficient Discovery**: Find active content without scrolling through endless feeds.
+*   **Structured Exploration**: View conversations organized by their scheduled start times.
+*   **Engagement Planning**: Empowers users to coordinate their schedule around specific entertainment events.
+
+---
+
+## 🧠 Core Philosophy
+
+The Guide is built on the principle of **Anticipation**. By showing what is coming next, the platform moves beyond a "transient chat" model and becomes a destination for scheduled social events.
+
+> **Current Activity** → **Near-Term Interest** → **Scheduled Commitment**
+
+---
+
+<Note>
+  **Technical Note**: Guide data is typically fetched using a time-window query. Ensure your `start_time` filters are synced with the user's local timezone for accurate "Live Now" status.
+</Note>
